@@ -1,0 +1,30 @@
+{
+  "name": "HAMOODI SI Workspace",
+  "short_name": "HAMOODI SI",
+  "description": "The first Synthetic Agentic Intelligence Workspace made in Bangladesh, built for the world.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040b14",
+  "theme_color": "#040b14",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/assets/aistudio/04_PORTRAIT_APP_ICON_1024_4db88729.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/04_PORTRAIT_APP_ICON_1024_4db88729.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/04_PORTRAIT_APP_ICON_1024_4db88729.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

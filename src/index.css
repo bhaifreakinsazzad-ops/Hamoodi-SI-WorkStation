@@ -1,111 +1,131 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #040b14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-body {
-  margin: 0;
+::-webkit-scrollbar-track {
+  background: #060f1c;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+::-webkit-scrollbar-thumb {
+  background: #1e2f47;
+  border-radius: 3px;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+::-webkit-scrollbar-thumb:hover {
+  background: #d4a44a;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* Safe Markdown prose formatting inside dark workspace */
+.si-markdown h1,
+.si-markdown h2,
+.si-markdown h3 {
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.45rem;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.si-markdown h3 {
+  font-size: 1rem;
+}
+
+.si-markdown p {
+  margin-bottom: 0.65rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+.si-markdown ul,
+.si-markdown ol {
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  color: #cbd5e1;
+}
+
+.si-markdown ul {
+  list-style-type: disc;
+}
+
+.si-markdown ol {
+  list-style-type: decimal;
+}
+
+.si-markdown li {
+  margin-bottom: 0.3rem;
+}
+
+.si-markdown strong {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.si-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #fcd34d;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+}
+
+.si-markdown blockquote {
+  border-left: 2px solid #e8b95c;
+  padding-left: 0.85rem;
+  margin: 0.75rem 0;
+  color: #e2e8f0;
+  background: rgba(232, 185, 92, 0.05);
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+.si-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.si-markdown th,
+.si-markdown td {
+  border: 1px solid #1c2c42;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.si-markdown th {
+  background-color: #0b1729;
+  color: #f8fafc;
 }

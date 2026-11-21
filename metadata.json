@@ -1,0 +1,6 @@
+{
+  "name": "HAMOODI SI Workspace",
+  "description": "The first Synthetic Agentic Intelligence Workspace made in Bangladesh, built for the world. Unites SI Conversation, SI Voice, SI Content, SI Automation Studio (কামের Flow), Synthetic ঘিলু Second Brain, Bilingual Pivot routing, and Double-Entry BDT Ledger governance.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
