@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -91,6 +92,7 @@ import com.example.ui.screens.AutomationStudioScreen
 import com.example.ui.screens.CatalogLedgerScreen
 import com.example.ui.screens.ContentStudioScreen
 import com.example.ui.screens.ConversationScreen
+import com.example.ui.screens.GeminiChatScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.SecondBrainScreen
 import com.example.ui.screens.VoiceStudioScreen
@@ -185,7 +187,8 @@ fun HamoodiSiApp(viewModel: WorkspaceViewModel) {
         NavItem("content", "SI Content", "SI-AGENT-03", Icons.Default.EditNote, "nav_drawer_content"),
         NavItem("automations", "Automations", "কামের Flow · A01-A08", Icons.Default.AccountTree, "nav_drawer_automations"),
         NavItem("brain", "Second Brain", "Synthetic ঘিলু · W04-W08", Icons.Default.Hub, "nav_drawer_brain"),
-        NavItem("catalog", "Plans & Ledger", "BDT v3.0 · W11-W12", Icons.Default.ReceiptLong, "nav_drawer_catalog")
+        NavItem("catalog", "Plans & Ledger", "BDT v3.0 · W11-W12", Icons.Default.ReceiptLong, "nav_drawer_catalog"),
+        NavItem("gemini_chat", "Gemini Chatbot", "Multi-turn Role AI", Icons.Default.SmartToy, "nav_drawer_gemini_chat")
     )
 
     val bottomNavItems = listOf(
@@ -523,6 +526,10 @@ fun HamoodiSiApp(viewModel: WorkspaceViewModel) {
                         onNavigate = { route -> currentRoute = route }
                     )
                     "catalog" -> CatalogLedgerScreen(
+                        viewModel = viewModel,
+                        onNavigate = { route -> currentRoute = route }
+                    )
+                    "gemini_chat" -> GeminiChatScreen(
                         viewModel = viewModel,
                         onNavigate = { route -> currentRoute = route }
                     )
